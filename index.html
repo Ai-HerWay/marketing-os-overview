@@ -1,0 +1,547 @@
+<title>Inside the Marketing OS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap">
+
+<style>
+  :root{
+    --paper:#FBF8F4;
+    --linen:#F1EAE1;
+    --forest:#22392C;
+    --charcoal:#252620;
+    --clay:#876553;
+    --sage:#C0CACE;
+    --good:#3F6B4E;
+    --bronze:#B07B3E;
+    --sand:#F3E3C8;
+
+    --rule:#DED4C7;
+    --muted:#6E6357;
+
+    --display:"Noto Serif Display",Georgia,"Times New Roman",serif;
+    --body:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+
+    --shell:1060px;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .shell{max-width:var(--shell);margin:0 auto;padding:0 28px;}
+
+  /* ---------- masthead ---------- */
+
+  .masthead{
+    background:var(--forest);
+    color:var(--paper);
+    padding:64px 0 56px;
+  }
+  .eyebrow{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--sand);
+    margin:0 0 22px;
+  }
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.6rem,6vw,4.1rem);
+    line-height:1.03;
+    letter-spacing:-.015em;
+    text-wrap:balance;
+    margin:0 0 20px;
+  }
+  .masthead h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--sand);
+  }
+  .standfirst{
+    font-size:1.075rem;
+    line-height:1.62;
+    color:#D9DCD2;
+    max-width:60ch;
+    margin:0;
+  }
+
+  /* ---------- headline counts ---------- */
+
+  .counts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:1px;
+    background:rgba(251,248,244,.16);
+    border:1px solid rgba(251,248,244,.16);
+    margin-top:44px;
+  }
+  .count{
+    background:var(--forest);
+    padding:22px 20px 20px;
+  }
+  .count b{
+    display:block;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:2.65rem;
+    line-height:1;
+    letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+    color:var(--paper);
+    margin-bottom:9px;
+  }
+  .count span{
+    display:block;
+    font-size:12.5px;
+    line-height:1.45;
+    color:#C3C8BD;
+  }
+  .count.hi b{color:var(--sand);}
+
+  /* ---------- tier ladder ---------- */
+
+  .ladder{padding:60px 0 12px;}
+
+  .sec-head{margin:0 0 26px;}
+  .sec-num{
+    font-family:var(--display);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--clay);
+    display:block;
+    margin-bottom:9px;
+  }
+  .sec-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.72rem;
+    line-height:1.16;
+    letter-spacing:-.01em;
+    margin:0 0 9px;
+    text-wrap:balance;
+  }
+  .sec-head p{
+    margin:0;
+    color:var(--muted);
+    font-size:.945rem;
+    line-height:1.6;
+    max-width:64ch;
+  }
+
+  .tiers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:14px;
+  }
+  .tier{
+    border:1px solid var(--rule);
+    background:#fff;
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .tier.is-full{
+    border-color:var(--forest);
+    border-width:1.5px;
+    background:var(--linen);
+  }
+  .tier-files{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:2.1rem;
+    line-height:1;
+    letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+    color:var(--forest);
+  }
+  .tier-files small{
+    font-family:var(--body);
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-left:8px;
+    vertical-align:2px;
+  }
+  .tier h3{
+    font-size:1.02rem;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-.005em;
+  }
+  .tier p{
+    margin:0;
+    font-size:.875rem;
+    line-height:1.55;
+    color:var(--muted);
+  }
+  .tier-level{
+    margin-top:auto;
+    padding-top:12px;
+    border-top:1px solid var(--rule);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--clay);
+  }
+
+  /* ---------- legend ---------- */
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 26px;
+    align-items:center;
+    padding:24px 0 0;
+    margin-top:44px;
+    border-top:1px solid var(--rule);
+  }
+  .key{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .swatch{
+    width:11px;height:11px;
+    border-radius:50%;
+    flex:none;
+  }
+  .swatch.core{background:var(--forest);}
+  .swatch.tailored{background:var(--bronze);}
+  .swatch.studio{background:var(--clay);}
+  .swatch.shared{background:var(--sage);border:1px solid #A9B4B9;}
+
+  /* ---------- category blocks ---------- */
+
+  .body-copy{padding:56px 0 0;}
+
+  .block{
+    padding:44px 0;
+    border-top:1px solid var(--rule);
+  }
+  .block:first-child{border-top:none;padding-top:0;}
+
+  .block-top{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .block-top h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.62rem;
+    line-height:1.15;
+    letter-spacing:-.012em;
+    margin:0;
+  }
+  .tally{
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--clay);
+    font-variant-numeric:tabular-nums;
+  }
+  .block-note{
+    margin:0 0 24px;
+    color:var(--muted);
+    font-size:.935rem;
+    line-height:1.62;
+    max-width:66ch;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(232px,1fr));
+    gap:12px;
+  }
+
+  .item{
+    border:1px solid var(--rule);
+    border-left:3px solid var(--forest);
+    background:#fff;
+    padding:15px 16px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .item h4{
+    margin:0;
+    font-size:.93rem;
+    font-weight:600;
+    letter-spacing:-.005em;
+    line-height:1.3;
+  }
+  .item p{
+    margin:0;
+    font-size:.815rem;
+    line-height:1.5;
+    color:var(--muted);
+  }
+
+  .item.tailored{border-left-color:var(--bronze);}
+  .item.studio{border-left-color:var(--clay);}
+  .item.shared{border-left-color:var(--sage);}
+
+  .cond{
+    display:inline-block;
+    margin-top:3px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.045em;
+    color:#8A6224;
+    background:var(--sand);
+    border-radius:2px;
+    padding:3px 7px;
+    align-self:flex-start;
+    line-height:1.35;
+  }
+
+  /* ---------- closing ---------- */
+
+  .close{
+    background:var(--linen);
+    border-top:1px solid var(--rule);
+    margin-top:56px;
+    padding:52px 0;
+  }
+  .close h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.62rem;
+    line-height:1.18;
+    letter-spacing:-.012em;
+    margin:0 0 18px;
+    text-wrap:balance;
+  }
+  .rules{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:22px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .rules li{
+    font-size:.9rem;
+    line-height:1.6;
+    color:var(--muted);
+    padding-top:14px;
+    border-top:2px solid var(--forest);
+  }
+  .rules b{
+    display:block;
+    color:var(--charcoal);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+
+  .footer{
+    padding:30px 0 44px;
+    font-size:12.5px;
+    color:var(--muted);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    justify-content:space-between;
+  }
+  .footer a{color:var(--forest);text-decoration:none;border-bottom:1px solid var(--rule);}
+  .footer a:hover,.footer a:focus{border-bottom-color:var(--forest);}
+  a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;}
+
+  @media (max-width:620px){
+    .masthead{padding:44px 0 40px;}
+    .count b{font-size:2.15rem;}
+    .block{padding:34px 0;}
+  }
+</style>
+
+<header class="masthead">
+  <div class="shell">
+    <p class="eyebrow">AI Her Way · AI for Impact Hub</p>
+    <h1>Everything inside <em>one</em> department.</h1>
+    <p class="standfirst">Marketing OS is a single department of your AI Operating System — and this is all of it. Twenty-four skills, a brain that holds your voice, four memory files, its own governance, and logs that keep it honest. Fourteen of the skills are chosen for you, based on how you answered.</p>
+
+    <div class="counts">
+      <div class="count"><b>41</b><span>components in the full department</span></div>
+      <div class="count"><b>24</b><span>marketing skills</span></div>
+      <div class="count hi"><b>14</b><span>skills tailored to your answers</span></div>
+      <div class="count"><b>3</b><span>ways to run it</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="ladder">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="sec-num">THE THREE WAYS TO RUN IT</span>
+      <h2>You pick how far it goes.</h2>
+      <p>Same department, three levels of autonomy. Start by pasting skills into Claude or ChatGPT, and grow into an OS that runs itself on a schedule. Nothing is locked behind a bigger plan — the difference is how much of the machinery you switch on.</p>
+    </div>
+
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-files">4 <small>files</small></div>
+        <h3>Skills only</h3>
+        <p>Your voice guide plus the two strategy skills. Paste them in and they work immediately.</p>
+        <div class="tier-level">Run it yourself</div>
+      </div>
+      <div class="tier">
+        <div class="tier-files">39 <small>files</small></div>
+        <h3>Skills + Schedule</h3>
+        <p>The full working department: memory, connections, governance, and a rhythm it keeps to.</p>
+        <div class="tier-level">The clock runs it</div>
+      </div>
+      <div class="tier is-full">
+        <div class="tier-files">41 <small>files</small></div>
+        <h3>Full agentic OS</h3>
+        <p>Adds the org chart and long-form sales page copy. Built for Claude Code, Codex, or OpenClaw.</p>
+        <div class="tier-level">It runs itself</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="key"><span class="swatch core"></span> Always included</span>
+      <span class="key"><span class="swatch tailored"></span> Added based on your answers</span>
+      <span class="key"><span class="swatch studio"></span> Content Studio</span>
+      <span class="key"><span class="swatch shared"></span> Shared from your Foundation</span>
+    </div>
+  </div>
+</section>
+
+<main class="body-copy">
+  <div class="shell">
+
+    <section class="block">
+      <div class="block-top"><h2>The Brain</h2><span class="tally">2 files</span></div>
+      <p class="block-note">The instruction set every skill reads before it does anything. This is where your business, your voice and your rules live, so the output sounds like you rather than like AI.</p>
+      <div class="grid">
+        <article class="item"><h4>AGENT.md</h4><p>Your master instruction set: business identity, voice, rules and ethics.</p></article>
+        <article class="item"><h4>Org Chart</h4><p>How your AI marketing department is structured, and how the parts relate.</p></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-top"><h2>Marketing skills</h2><span class="tally">18 skills · 14 tailored</span></div>
+      <p class="block-note">Four are always in. The other fourteen arrive only if your answers say you need them, so you get a department shaped around the platforms and assets you actually use — not a folder of files you'll never open.</p>
+      <div class="grid">
+        <article class="item"><h4>Content Strategy</h4><p>Pillars, platforms, the primary goal, and the editorial criteria.</p></article>
+        <article class="item"><h4>Marketing Strategy</h4><p>Positioning, the objective, channel choice, and the funnel that ties it together.</p></article>
+        <article class="item"><h4>Content Formulas</h4><p>Hooks, structures, story arcs, and length defaults.</p></article>
+        <article class="item"><h4>Platform Playbook</h4><p>Algorithm intelligence, format specs, and posting strategy per platform.</p></article>
+
+        <article class="item tailored"><h4>Campaign Strategy</h4><p>Run a launch end to end: offer, timeline, channels, calendar, metrics. Honest urgency only.</p><span class="cond">if you have offers</span></article>
+        <article class="item tailored"><h4>LinkedIn Voice</h4><p>How you specifically sound on LinkedIn.</p><span class="cond">if you're on LinkedIn</span></article>
+        <article class="item tailored"><h4>Instagram Strategy</h4><p>Formats, cadence, caption structure, and the rules for reels.</p><span class="cond">if you're on Instagram</span></article>
+        <article class="item tailored"><h4>YouTube Strategy</h4><p>Titles, thumbnails, retention, chapters, SEO and Shorts.</p><span class="cond">if you're on YouTube</span></article>
+        <article class="item tailored"><h4>TikTok Strategy</h4><p>The first-second hook, completion rate, trends, sounds and cadence.</p><span class="cond">if you're on TikTok</span></article>
+        <article class="item tailored"><h4>Carousel Format</h4><p>The exact batch format the carousel maker understands.</p><span class="cond">if you're on Instagram or LinkedIn</span></article>
+        <article class="item tailored"><h4>Video Scripts</h4><p>Reels, shorts and long-form scripts, with hooks and structures.</p><span class="cond">if you're on YouTube, TikTok or Instagram</span></article>
+        <article class="item tailored"><h4>Blog SEO Guide</h4><p>Article structure, SEO basics, and word-count defaults.</p><span class="cond">if you have a blog or website</span></article>
+        <article class="item tailored"><h4>Email Marketing</h4><p>Newsletter and broadcast format, subject patterns, send rules.</p><span class="cond">if you have an email list</span></article>
+        <article class="item tailored"><h4>Email Sequences</h4><p>Welcome, nurture, sales and re-engagement sequences, with triggers.</p><span class="cond">if you have email or lead magnets</span></article>
+        <article class="item tailored"><h4>Newsletter Format</h4><p>The backbone your newsletter is built on, every issue.</p><span class="cond">if you have a newsletter</span></article>
+        <article class="item tailored"><h4>Newsletter to Social</h4><p>Turn one newsletter into 8 to 15 social pieces with real revenue functions.</p><span class="cond">if you have a newsletter</span></article>
+        <article class="item tailored"><h4>DM Conversation Scripts</h4><p>Conversation flows for direct messages, including codeword automation.</p><span class="cond">if you use DMs on Instagram, LinkedIn or Facebook</span></article>
+        <article class="item tailored"><h4>Sales Page Copy</h4><p>Long-form sales page structure, offer framing, and objection handling.</p><span class="cond">if you have offers or lead magnets</span></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-top"><h2>The Content Studio</h2><span class="tally">6 skills</span></div>
+      <p class="block-note">The production and scheduling layer. It takes an approved plan and turns it into finished, on-brand assets, then stages them in your own scheduler as drafts. It produces and queues; you approve what goes live.</p>
+      <div class="grid">
+        <article class="item studio"><h4>Carousel Designer</h4><p>Turns approved carousel copy into finished, on-brand slides. Canva by default.</p></article>
+        <article class="item studio"><h4>Brand Image Generator</h4><p>On-brand graphics, quote cards, tiles and thumbnails, straight from your brand kit.</p></article>
+        <article class="item studio"><h4>Reel Producer</h4><p>Turns a script into a full reel package: b-roll, cover frame, captions and a shotlist.</p></article>
+        <article class="item studio"><h4>Post Packager</h4><p>Bundles a week of approved posts into upload-ready packages, and QA-checks each one.</p></article>
+        <article class="item studio"><h4>Content Scheduler</h4><p>Loads approved posts into your scheduler as drafts or a queue, on your cadence.</p></article>
+        <article class="item studio"><h4>Content Repurposer</h4><p>Atomises one video, podcast or talk into a multi-platform content pack.</p></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-top"><h2>Memory</h2><span class="tally">4 files</span></div>
+      <p class="block-note">What the department remembers between conversations. This is the difference between AI that starts from scratch every time and AI that gets better at your marketing the longer you use it.</p>
+      <div class="grid">
+        <article class="item"><h4>Editorial Calendar</h4><p>The publishing rhythm your AI respects.</p></article>
+        <article class="item"><h4>Audience Insights</h4><p>Pain points, real quotes, objections, and transformation language.</p></article>
+        <article class="item"><h4>Brand Kit</h4><p>Your colours, fonts, logo and image style. The Content Studio renders straight from this.</p></article>
+        <article class="item"><h4>Content Performance Log</h4><p>What has actually worked, so the mix and cadence weight toward what lands.</p></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-top"><h2>Configuration</h2><span class="tally">3 files</span></div>
+      <p class="block-note">The dials. What it may do on its own, what always waits for you, which tools it's wired into, and the rhythm it keeps.</p>
+      <div class="grid">
+        <article class="item"><h4>Connections</h4><p>Your tech stack integrations and platform configs.</p></article>
+        <article class="item"><h4>Governance</h4><p>Auto-actions, approvals, thresholds and escalations.</p></article>
+        <article class="item"><h4>Schedule</h4><p>The daily, weekly and quarterly rhythm.</p></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-top"><h2>Shared from your Foundation</h2><span class="tally">4 files</span></div>
+      <p class="block-note">Set these up once and every department uses them, so your voice and your standards don't drift between marketing, sales and delivery.</p>
+      <div class="grid">
+        <article class="item shared"><h4>Brand Voice Guide</h4><p>Tone, hallmark phrases, banned words, and the voice check.</p></article>
+        <article class="item shared"><h4>OS Activity Review</h4><p>The cockpit: what it drafted, sent, held for approval, and what stalled.</p></article>
+        <article class="item shared"><h4>OS Self-Improvement</h4><p>Your edits and fresh research become proposed skill updates that you approve.</p></article>
+        <article class="item shared"><h4>Cockpit Builder</h4><p>Renders your logs into an on-brand dashboard you can actually read.</p></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-top"><h2>Logs</h2><span class="tally">2 files</span></div>
+      <p class="block-note">The receipts. Every department writes to these, which is what makes the cockpit possible and what lets you audit a decision months later.</p>
+      <div class="grid">
+        <article class="item shared"><h4>Activity Log</h4><p>The honest record of what your OS did.</p></article>
+        <article class="item shared"><h4>Decision Log</h4><p>Judgement calls, and why they were made.</p></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-top"><h2>Guides</h2><span class="tally">2 files</span></div>
+      <p class="block-note">So you're running it the same afternoon you get it, whichever AI you use.</p>
+      <div class="grid">
+        <article class="item"><h4>Quick Start Guide</h4><p>Five-minute setup for Claude, ChatGPT, Gemini and Copilot.</p></article>
+        <article class="item"><h4>README</h4><p>What the package is, how to use it, and every component explained.</p></article>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<section class="close">
+  <div class="shell">
+    <h2>And the rules it never breaks.</h2>
+    <ul class="rules">
+      <li><b>Human in the loop</b>Anything that publishes, sends or spends is drafted for your approval. Never automatic.</li>
+      <li><b>Never fabricate</b>No invented statistics, no fake testimonials, no manufactured urgency.</li>
+      <li><b>Your data stays yours</b>It runs in your own AI workspace, on your own accounts. We store nothing.</li>
+      <li><b>No paid tool required</b>The default path costs nothing to run. Paid tools are named as optional, with prices stated plainly.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="shell footer">
+  <span>This is one of seven departments in the AI for Impact Hub.</span>
+  <span>AI Her Way · Dr Nici Sweaney · <a href="https://aiherway.com.au/hub">aiherway.com.au/hub</a></span>
+</footer>
